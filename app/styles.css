@@ -10,12 +10,66 @@
   animation: portfolio-orbit 24s linear infinite;
 }
 
+.hero-aurora::before {
+  position: absolute;
+  inset: 12% 18%;
+  content: '';
+  background:
+    radial-gradient(ellipse at 32% 42%, rgba(34, 211, 238, 0.14), transparent 42%),
+    radial-gradient(ellipse at 70% 55%, rgba(99, 102, 241, 0.16), transparent 46%);
+  filter: blur(45px);
+  animation: portfolio-aurora 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-float-card {
+  animation: portfolio-float 7s ease-in-out infinite;
+}
+
+.motion-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.motion-marquee-track,
+.motion-marquee-group {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.motion-marquee-track {
+  animation: portfolio-marquee 38s linear infinite;
+  color: rgba(203, 213, 225, 0.58);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  will-change: transform;
+}
+
+.motion-marquee-group {
+  flex: none;
+  gap: 2rem;
+  padding-right: 2rem;
+}
+
+.motion-marquee:hover .motion-marquee-track {
+  animation-play-state: paused;
+}
+
 .project-card {
   transition: border-color 250ms ease, transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1.005);
+  border-color: rgba(125, 211, 252, 0.35);
+}
+
+.contact-orbit {
+  animation: portfolio-orbit 32s linear infinite;
+  transform-origin: center;
 }
 
 @keyframes portfolio-rise-in {
@@ -40,11 +94,46 @@
   }
 }
 
+@keyframes portfolio-aurora {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(0.96);
+  }
+
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.06);
+  }
+}
+
+@keyframes portfolio-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes portfolio-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-hero-copy,
   .portfolio-hero-art,
-  .hero-orbit {
+  .hero-orbit,
+  .hero-aurora::before,
+  .hero-float-card,
+  .motion-marquee-track,
+  .contact-orbit {
     animation: none;
+  }
+
+  .motion-marquee-track {
+    transform: none;
   }
 
   .project-card {
