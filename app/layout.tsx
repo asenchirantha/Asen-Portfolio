@@ -5,14 +5,14 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 export const metadata = {
-  title: 'Full-Stack Developer Portfolio - Building Digital Excellence',
-  description: 'Crafting exceptional web experiences with modern technologies, creative design, and performance-driven solutions'
+  title: 'Asen Chirantha — Portfolio',
+  description: 'Selected projects, writing, research, and digital work by Asen Chirantha.'
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className="dark">
+      <body className="bg-[#080d18] text-white antialiased">
         <Providers>
           <div className="min-h-screen flex flex-col">
             <Navbar />

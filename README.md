@@ -1,149 +1,58 @@
-# 🎨 Modern Portfolio Website
+# Asen Chirantha — Portfolio
 
-A fully animated portfolio built with **Next.js 13+**, **Tailwind CSS**, and **Framer Motion**.
+A dark-first creative portfolio built with Next.js, Tailwind CSS, and Framer Motion. The public site showcases project case studies, media, client logos, testimonials, and writing. A private admin studio manages the content with Supabase.
 
-## ✨ Features
+## Run locally
 
-- 🌗 **Dark/Light mode** toggle with `next-themes`
-- 🎬 **Smooth animations** with Framer Motion
-- 📱 **Fully responsive** design
-- 🎯 **Portfolio filtering** by category
-- 📝 **Markdown blog** system
-- 🧭 **Smart navigation** with active route highlighting
-- 🔄 **Scroll-triggered blur effects**
-
-## 📂 Project Structure
-
-```
-portfolio-studio/
-├── app/                    # Next.js App Router pages
-│   ├── about/
-│   ├── blog/
-│   ├── clients/
-│   ├── contact/
-│   ├── portfolio/
-│   ├── services/
-│   ├── layout.tsx          # Root layout with Navbar/Footer
-│   ├── page.tsx            # Landing page
-│   └── providers.tsx       # Theme provider wrapper
-├── components/             # Reusable components
-│   ├── AnimatedButton.tsx
-│   ├── Card.tsx
-│   ├── Footer.tsx
-│   ├── MotionWrapper.tsx
-│   ├── Navbar.tsx
-│   ├── PortfolioFilter.tsx
-│   ├── Section.tsx
-│   └── ThemeToggle.tsx
-├── content/
-│   └── posts/              # Markdown blog posts
-├── data/
-│   └── projects.ts         # Portfolio project data
-├── lib/
-│   └── posts.ts            # Blog post utilities
-├── styles/
-│   └── globals.css         # Tailwind + custom styles
-└── public/                 # Static assets
-```
-
-## 🚀 Getting Started
-
-### 1. Install Dependencies
-
-```powershell
+```bash
 npm install
-```
-
-### 2. Run Development Server
-
-```powershell
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Set the Supabase variables in `.env.local` before using the CMS. The site can still be previewed without Supabase; it uses local portfolio examples and displays no CMS-only content.
 
-### 3. Build for Production
+## Connect Supabase
 
-```powershell
+1. Create a Supabase project.
+2. In **Project Settings → API**, copy the project URL and anon/public key into `.env.local`:
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+
+3. Run the SQL files in `supabase/migrations/` in timestamp order in the Supabase SQL Editor. The first creates the content tables, row-level security policies, and the public `portfolio-media` bucket. The profile migration adds the existing bio, photo path, and social links without overwriting profile values already customized in the database.
+4. In **Authentication → Users**, create your own user with a secure password. Do not enable public sign-ups.
+5. Promote that account to site admin in the SQL Editor, replacing the email:
+
+   ```sql
+   insert into public.admin_users (user_id)
+   select id from auth.users where email = 'you@example.com'
+   on conflict (user_id) do nothing;
+   ```
+
+6. Visit `/admin`, sign in, and update your profile, metrics, education, experience, projects, writing, clients, and testimonials.
+
+Never put a Supabase service-role key in the website or its `NEXT_PUBLIC_*` environment variables. The CMS uses Supabase Auth and database/storage policies instead.
+
+## Deploy to Vercel
+
+Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the Vercel project’s Environment Variables for Preview and Production, then redeploy. Keep the Supabase service-role key out of Vercel unless a future server-only integration explicitly requires it.
+
+The Supabase media bucket accepts images, MP4/WebM video, and PDFs up to 100 MB. Uploaded media is publicly viewable as portfolio content; uploads, edits, and deletes require an admin session.
+
+## Content model
+
+- **Profile:** name, headline, introduction, contact email, hero/profile images, metrics, skills, education, experience, and social links. The dedicated About page is at `/about`.
+- **Projects:** category, cover/banner images, gallery images, tools, Markdown case study, video, live link, featured status, and publication status. Each published project gets a page at `/portfolio/[slug]`.
+- **Writing:** articles, publications, and research with cover art, Markdown content, source links, and publication status. Pages live at `/writing/[slug]`.
+- **Clients & testimonials:** add and publish client logos and quotes from the admin studio.
+
+Markdown content is sanitized before rendering. Legacy `/blog` links redirect to `/writing`.
+
+## Validation
+
+```bash
 npm run build
-npm start
 ```
-
-## 🎨 Customization
-
-### Add Your Content
-
-1. **Update project data** in `data/projects.ts`
-2. **Add blog posts** in `content/posts/` (Markdown format)
-3. **Replace branding** in `components/Navbar.tsx` and `components/Footer.tsx`
-4. **Add your CV** as `public/resume.pdf`
-
-### Change Colors
-
-Edit `tailwind.config.js`:
-
-```js
-theme: {
-  extend: {
-    colors: {
-      primary: '#your-color',
-      accent: '#your-accent'
-    }
-  }
-}
-```
-
-### Add More Animations
-
-Use Framer Motion variants in `components/MotionWrapper.tsx` or create custom animations:
-
-```tsx
-<motion.div
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.5 }}
->
-  Your content
-</motion.div>
-```
-
-## 📝 Adding Blog Posts
-
-Create a new `.md` file in `content/posts/`:
-
-```markdown
----
-title: "Your Post Title"
-description: "Short description"
-date: "2025-12-01"
----
-
-# Your Content Here
-
-Write your post content in Markdown...
-```
-
-## 🛠️ Tech Stack
-
-- **Framework:** Next.js 13 (App Router)
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Theme:** next-themes
-- **Forms:** React Hook Form
-- **Markdown:** gray-matter, remark
-
-## 📄 License
-
-MIT License - feel free to use this for your own portfolio!
-
-## 🎉 Next Steps
-
-- Add real project images
-- Connect contact form to an email service
-- Add more blog posts
-- Customize colors and fonts
-- Deploy to Vercel or Netlify
-
----
-
-**Happy coding! 🚀**

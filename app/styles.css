@@ -1,1 +1,57 @@
-/* Additional app-level styles if needed */
+.portfolio-hero-copy {
+  animation: portfolio-rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-hero-art {
+  animation: portfolio-rise-in 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-orbit {
+  animation: portfolio-orbit 24s linear infinite;
+}
+
+.project-card {
+  transition: border-color 250ms ease, transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes portfolio-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolio-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-hero-copy,
+  .portfolio-hero-art,
+  .hero-orbit {
+    animation: none;
+  }
+
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
+  }
+}

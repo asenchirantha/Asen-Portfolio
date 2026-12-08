@@ -2,11 +2,14 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 dark:border-white/10 mt-12 py-8 bg-white dark:bg-[#0a0f1e] transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-6 text-center">
-        <p className="text-sm text-gray-600 dark:text-gray-400 transition-colors">© {new Date().getFullYear()} Asen Chirantha. Built with Next.js and Framer Motion. Powered by Acphix</p>
-        <div className="mt-3">
-          <Link href="/resume.pdf" className="text-sm text-[#0066FF] hover:text-[#0052CC] transition-colors">Download CV</Link>
+    <footer className="border-t border-white/[0.07] bg-[#080d18] py-8 text-slate-500">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Asen Chirantha</p>
+        <div className="flex gap-5">
+          <Link href="/about" className="transition hover:text-white">About</Link>
+          <Link href="/portfolio" className="transition hover:text-white">Portfolio</Link>
+          <Link href="/writing" className="transition hover:text-white">Writing</Link>
+          <Link href="/admin" className="transition hover:text-white">Admin</Link>
         </div>
       </div>
     </footer>
