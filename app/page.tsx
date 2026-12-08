@@ -59,24 +59,51 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <aside className="portfolio-hero-art relative mx-auto h-[360px] w-full max-w-[520px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c1424] shadow-2xl shadow-blue-950/30 sm:h-[460px]" aria-label={`Portrait of ${profile.name}`}>
+          <aside className="portfolio-hero-art relative mx-auto h-[360px] w-full max-w-[520px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0c1424] shadow-2xl shadow-blue-950/30" aria-label="Abstract animated artwork for design and development">
             <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(56,189,248,0.18),transparent_36%),linear-gradient(145deg,#111d34,#0b1020_70%)]" />
             <div aria-hidden="true" className="hero-orbit absolute -right-16 -top-24 h-80 w-80 rounded-full border border-cyan-200/15" />
             <div aria-hidden="true" className="absolute -right-3 top-8 h-64 w-64 rounded-full border border-blue-200/10" />
             <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-20" />
-            <img
-              src={profile.avatar_url || '/images/profile.jpg'}
-              alt={profile.name}
-              className="absolute bottom-0 right-[3%] h-[91%] w-[76%] rounded-t-[48%] border-x border-t border-white/15 object-cover object-top shadow-2xl"
-            />
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080d18] via-[#080d18]/60 to-transparent" />
+            <svg className="hero-graphic absolute inset-0 h-full w-full" viewBox="0 0 520 460" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="hero-core" cx="0" cy="0" r="1" gradientTransform="translate(260 225) rotate(90) scale(130)">
+                  <stop stopColor="#67E8F9" stopOpacity=".85" />
+                  <stop offset=".48" stopColor="#6366F1" stopOpacity=".42" />
+                  <stop offset="1" stopColor="#111827" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="hero-line" x1="88" y1="136" x2="412" y2="326" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#67E8F9" />
+                  <stop offset=".52" stopColor="#818CF8" />
+                  <stop offset="1" stopColor="#E879F9" />
+                </linearGradient>
+                <linearGradient id="hero-panel" x1="170" y1="143" x2="354" y2="308" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#1E293B" stopOpacity=".94" />
+                  <stop offset="1" stopColor="#111827" stopOpacity=".7" />
+                </linearGradient>
+              </defs>
+              <circle cx="260" cy="230" r="136" fill="url(#hero-core)" />
+              <ellipse className="hero-art-orbit" cx="260" cy="230" rx="195" ry="91" stroke="url(#hero-line)" strokeOpacity=".6" />
+              <ellipse className="hero-art-orbit hero-art-orbit-reverse" cx="260" cy="230" rx="144" ry="203" stroke="white" strokeOpacity=".15" />
+              <path className="hero-art-trail" d="M82 330C145 291 173 293 215 322C259 352 302 360 438 276" stroke="url(#hero-line)" strokeWidth="1.5" strokeLinecap="round" />
+              <circle className="hero-art-dot" cx="112" cy="306" r="5" fill="#67E8F9" />
+              <circle className="hero-art-dot hero-art-dot-delay" cx="418" cy="154" r="4" fill="#C4B5FD" />
+              <g className="hero-art-card">
+                <rect x="164" y="139" width="192" height="174" rx="28" fill="url(#hero-panel)" stroke="white" strokeOpacity=".2" />
+                <rect x="184" y="160" width="152" height="82" rx="17" fill="#0B1220" stroke="white" strokeOpacity=".12" />
+                <circle cx="260" cy="201" r="27" fill="url(#hero-core)" />
+                <path d="M236 207L252 190L266 203L278 193" stroke="url(#hero-line)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="184" y="258" width="86" height="7" rx="3.5" fill="white" fillOpacity=".76" />
+                <rect x="184" y="275" width="126" height="5" rx="2.5" fill="white" fillOpacity=".24" />
+                <rect x="184" y="287" width="102" height="5" rx="2.5" fill="white" fillOpacity=".14" />
+              </g>
+            </svg>
             <div className="hero-float-card absolute left-5 top-5 max-w-[205px] rounded-2xl border border-white/10 bg-[#080d18]/75 p-4 shadow-xl backdrop-blur-xl sm:left-7 sm:top-7">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-200">Creative practice</p>
               <p className="mt-2 text-sm leading-5 text-white">Thoughtful design, brought to life with code.</p>
             </div>
-            <div className="absolute bottom-5 left-5 rounded-2xl border border-white/10 bg-[#080d18]/75 px-4 py-3 shadow-xl backdrop-blur-xl sm:bottom-7 sm:left-7">
-              <p className="font-semibold text-white">{profile.name}</p>
-              <p className="mt-1 text-xs text-slate-400">{profile.title}</p>
+            <div className="hero-float-card hero-float-card-reverse absolute bottom-5 right-5 rounded-2xl border border-white/10 bg-[#080d18]/75 px-4 py-3 shadow-xl backdrop-blur-xl sm:bottom-7 sm:right-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white">Design <span className="text-blue-300">×</span> Technology</p>
+              <p className="mt-1 text-xs text-slate-400">From first sketch to final detail</p>
             </div>
           </aside>
         </div>
@@ -206,34 +233,63 @@ export default async function HomePage() {
         </section>
       )}
 
-      {clients.length > 0 && (
-        <section className="px-6 py-14">
-          <ScrollReveal>
-            <div className="mx-auto max-w-7xl">
-              <p className="mb-8 text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Selected collaborations</p>
-              <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-7">
-                {clients.map((client) => (
-                  <a key={client.id} href={client.website_url || undefined} target={client.website_url ? '_blank' : undefined} rel={client.website_url ? 'noreferrer' : undefined} className="transition hover:opacity-100">
-                    {client.logo_url ? <img src={client.logo_url} alt={client.name} className="h-9 max-w-36 object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0" /> : <span className="text-lg font-semibold tracking-tight text-slate-400">{client.name}</span>}
-                  </a>
-                ))}
-              </div>
+      <section id="clients" className="border-y border-white/[0.07] bg-white/[0.02] px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <ScrollReveal className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">Selected collaborations</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Good work brings people together.</h2>
             </div>
+            <p className="max-w-md text-sm leading-6 text-slate-400">A few of the teams and people I&apos;ve had the pleasure of working with.</p>
           </ScrollReveal>
-        </section>
-      )}
-
-      {testimonials.length > 0 && (
-        <section className="px-6 py-20 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <ScrollReveal className="mb-9">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">Kind words</p>
-              <h2 className="mt-4 text-4xl font-semibold tracking-tight">Good work is a collaboration.</h2>
+          {clients.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {clients.map((client, index) => (
+                <ScrollReveal key={client.id} delay={index * 0.06}>
+                  <a
+                    href={client.website_url || undefined}
+                    target={client.website_url ? '_blank' : undefined}
+                    rel={client.website_url ? 'noreferrer' : undefined}
+                    className="client-logo-card group flex min-h-24 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition"
+                  >
+                    {client.logo_url
+                      ? <img src={client.logo_url} alt={client.name} className="h-10 max-w-36 object-contain opacity-60 grayscale transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0" />
+                      : <span className="text-center text-base font-semibold tracking-tight text-slate-400 transition group-hover:text-white">{client.name}</span>}
+                  </a>
+                </ScrollReveal>
+              ))}
+            </div>
+          ) : (
+            <ScrollReveal>
+              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-12 text-center">
+                <div aria-hidden="true" className="mb-5 flex -space-x-3">
+                  <span className="collab-mark flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#111a2c]"><span className="h-4 w-4 rounded-full border border-cyan-200/70" /></span>
+                  <span className="collab-mark collab-mark-delay flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#111a2c]"><span className="h-4 w-4 rotate-45 rounded-sm border border-blue-200/70" /></span>
+                  <span className="collab-mark collab-mark-slow flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#111a2c]"><span className="h-4 w-4 rounded-full bg-violet-200/70" /></span>
+                </div>
+                <p className="text-lg font-semibold text-white">Your collaborators belong here.</p>
+                <p className="mt-2 max-w-md text-sm leading-6 text-slate-400">Add client names and logos in the admin studio to create your own collaboration wall.</p>
+                <Link href="/admin" className="mt-5 text-sm font-semibold text-blue-200 transition hover:text-white">Manage client logos <Arrow /></Link>
+              </div>
             </ScrollReveal>
+          )}
+        </div>
+      </section>
+
+      <section id="testimonials" className="px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <ScrollReveal className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">Kind words</p>
+              <h2 className="mt-4 text-4xl font-semibold tracking-tight">What collaborators say.</h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-slate-400">A few words from the people behind the work.</p>
+          </ScrollReveal>
+          {testimonials.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2">
               {testimonials.slice(0, 4).map((testimonial, index) => (
                 <ScrollReveal key={testimonial.id} delay={index * 0.08}>
-                  <blockquote className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+                  <blockquote className="testimonial-card h-full rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition sm:p-8">
                     <span className="text-3xl text-blue-300">“</span>
                     <p className="mt-2 text-lg leading-8 text-slate-200">{testimonial.quote}</p>
                     <footer className="mt-7 flex items-center gap-3">
@@ -244,9 +300,20 @@ export default async function HomePage() {
                 </ScrollReveal>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          ) : (
+            <ScrollReveal>
+              <div className="testimonial-empty relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-blue-400/[0.06] via-white/[0.025] to-violet-400/[0.06] p-8 sm:p-10">
+                <span aria-hidden="true" className="absolute -right-4 -top-14 text-[12rem] leading-none text-white/[0.025]">“</span>
+                <div className="relative max-w-2xl">
+                  <p className="text-2xl font-medium leading-9 text-white sm:text-3xl">The best work is built together.</p>
+                  <p className="mt-3 text-sm leading-6 text-slate-400">Client feedback will appear here once you add testimonials in the admin studio.</p>
+                  <Link href="/admin" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-200 transition hover:text-white">Add a testimonial <Arrow /></Link>
+                </div>
+              </div>
+            </ScrollReveal>
+          )}
+        </div>
+      </section>
 
       {writing.length > 0 && (
         <section className="border-y border-white/[0.07] bg-white/[0.02] px-6 py-20 sm:py-24">

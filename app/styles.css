@@ -26,6 +26,61 @@
   animation: portfolio-float 7s ease-in-out infinite;
 }
 
+.hero-float-card-reverse {
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+.hero-art-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portfolio-orbit 28s linear infinite;
+}
+
+.hero-art-orbit-reverse {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
+.hero-art-trail {
+  stroke-dasharray: 8 12;
+  animation: portfolio-dash 14s linear infinite;
+}
+
+.hero-art-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portfolio-pulse 3s ease-in-out infinite;
+}
+
+.hero-art-dot-delay {
+  animation-delay: -1.4s;
+}
+
+.hero-art-card {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portfolio-float 8s ease-in-out infinite;
+}
+
+.hero-graphic {
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.portfolio-hero-art:hover .hero-graphic {
+  transform: scale(1.025);
+}
+
+.about-aurora::before {
+  position: absolute;
+  inset: 5% 10% 0;
+  content: '';
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(59, 130, 246, 0.18), transparent 42%),
+    radial-gradient(ellipse at 28% 42%, rgba(139, 92, 246, 0.1), transparent 46%);
+  filter: blur(50px);
+}
+
 .motion-marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
@@ -65,6 +120,46 @@
 .project-card:hover {
   transform: translateY(-4px) scale(1.005);
   border-color: rgba(125, 211, 252, 0.35);
+}
+
+.client-logo-card:hover,
+.testimonial-card:hover,
+.approach-card:hover {
+  transform: translateY(-4px);
+}
+
+.client-logo-card {
+  box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+}
+
+.client-logo-card:hover {
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.08);
+}
+
+.timeline-entry {
+  transition: border-color 250ms ease, transform 250ms ease;
+}
+
+.timeline-entry:hover {
+  transform: translateX(4px);
+  border-color: rgba(125, 211, 252, 0.72);
+}
+
+.brand-icon {
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.collab-mark {
+  animation: portfolio-float 5s ease-in-out infinite;
+}
+
+.collab-mark-delay {
+  animation-delay: -1.2s;
+}
+
+.collab-mark-slow {
+  animation-delay: -2.4s;
 }
 
 .contact-orbit {
@@ -121,14 +216,38 @@
   }
 }
 
+@keyframes portfolio-dash {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@keyframes portfolio-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-hero-copy,
   .portfolio-hero-art,
   .hero-orbit,
   .hero-aurora::before,
   .hero-float-card,
+  .hero-art-orbit,
+  .hero-art-trail,
+  .hero-art-dot,
+  .hero-art-card,
   .motion-marquee-track,
-  .contact-orbit {
+  .contact-orbit,
+  .collab-mark {
     animation: none;
   }
 
@@ -142,5 +261,25 @@
 
   .project-card:hover {
     transform: none;
+  }
+
+  .client-logo-card:hover,
+  .testimonial-card:hover,
+  .approach-card:hover,
+  .timeline-entry:hover,
+  .tool-logo-tile:hover,
+  .portfolio-hero-art:hover .hero-graphic,
+  .about-cta a:hover {
+    transform: none;
+  }
+
+  .hero-graphic,
+  .timeline-entry,
+  .social-link,
+  .client-logo-card,
+  .testimonial-card,
+  .approach-card,
+  .tool-logo-tile {
+    transition: none;
   }
 }
